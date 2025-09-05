@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI와 대화하기</title>
+  <style>
+    body {
+      background-color: #1e1e2f;
+      color: #f0f0f0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .chat-container {
+      background-color: #2a2a40;
+      border-radius: 12px;
+      width: 400px;
+      max-width: 90%;
+      height: 600px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+    .chat-box {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      border-bottom: 1px solid #444;
+    }
+    .message {
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      max-width: 80%;
+    }
+    .user {
+      background-color: #4f8cff;
+      color: #fff;
+      align-self: flex-end;
+    }
+    .bot {
+      background-color: #444;
+      color: #f0f0f0;
+      align-self: flex-start;
+    }
+    .input-container {
+      display: flex;
+      padding: 10px;
+      background-color: #1e1e2f;
+      border-top: 1px solid #444;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+    button {
+      margin-left: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      background-color: #4f8cff;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #3a6fcc;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-box" id="chatBox">
+      <div class="message bot">안녕하세요! 무엇을 도와드릴까요?</div>
+    </div>
+    <div class="input-container">
+      <input type="text" id="userInput" placeholder="메시지를 입력하세요..." />
+      <button onclick="sendMessage()">보내기</button>
+    </div>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById('chatBox');
+    const userInput = document.getElementById('userInput');
+
+    function appendMessage(content, sender) {
+      const message = document.createElement('div');
+      message.classList.add('message', sender);
+      message.textContent = content;
+      chatBox.appendChild(message);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function sendMessage() {
+      const text = userInput.value.trim();
+      if (text === '') return;
+      appendMessage(text, 'user');
+      userInput.value = '';
+
+      // 여기서 AI 응답 대신 간단히 랜덤 응답 넣음
+      setTimeout(() => {
+        const responses = [
+          '그렇군요, 흥미로운 이야기네요!',
+          '조금 더 자세히 설명해 주실 수 있나요?',
+          '좋은 질문이에요! 같이 고민해볼까요?',
+          '네, 이해했어요. 다음은 어떻게 할까요?'
+        ];
+        const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+        appendMessage(randomResponse, 'bot');
+      }, 500);
+    }
+
+    userInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>
